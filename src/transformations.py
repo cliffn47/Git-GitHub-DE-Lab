@@ -5,15 +5,9 @@ from pyspark.sql import DataFrame
 from pyspark.sql import functions as F
 
 
-def clean_data(df: DataFrame) -> DataFrame:
-    """Clean transaction data by filtering invalid records.
-
-    Args:
-        df: Raw transactions DataFrame.
-
-    Returns:
-        Cleaned DataFrame.
-    """
+def clean_data(df):
+    # Add null check for customer_id
+    df = df.dropna(subset=['customer_id'])
     df = df.filter(df['amount'] > 0)
     return df
 
