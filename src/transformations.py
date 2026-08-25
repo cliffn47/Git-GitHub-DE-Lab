@@ -6,8 +6,11 @@ from pyspark.sql import functions as F
 
 
 def clean_data(df):
-    # Add null check for customer_id
+    # Drop rows where customer_id is null (our requirement)
     df = df.dropna(subset=['customer_id'])
+    # Drop rows with any nulls in critical columns (Priya's improvement)
+    df = df.na.drop(subset=['amount', 'transaction_date'])
+    # Keep only positive amounts
     df = df.filter(df['amount'] > 0)
     return df
 
